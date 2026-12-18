@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aarush's Workouts</title>
 <meta name="claude:search" content="A personal basketball training app that opens on a photo splash screen, with a daily workout builder, a guided drill timer, a drill library, a shot tracker by court zone, an AI coach and a progress page with streaks. It looks like a sporty phone app on a warm hardwood-court background with bold condensed lettering. Also called a hoops trainer, basketball workout planner or shooting log.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#e3b673">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -383,6 +387,9 @@ function renderProg(){
 // ---------- splash ----------
 const hideSplash=()=>{const s=$('splash');if(s.classList.contains('out'))return;s.classList.add('out');setTimeout(()=>s.hidden=true,450)};
 $('splash').onclick=hideSplash;setTimeout(hideSplash,4000);
+
+// ---------- install support ----------
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 
 // ---------- boot ----------
 renderFocus();build();renderDrills();renderShots();renderProg();
